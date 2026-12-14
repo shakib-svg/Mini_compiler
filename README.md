@@ -1,4 +1,26 @@
-# LP Compiler – Mini Compilateur de Programmation Linéaire
+<div align="center">
+
+# ⚙️ LP Compiler — Mini-compilateur de programmation linéaire
+
+**Lexer → Parser → AST → Visitors → Solver : toute la chaîne de compilation appliquée à un problème LP.**
+
+*An educational compiler for linear-programming problems, written in pure Python.*
+
+![Python](https://img.shields.io/badge/Python%203-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![No dependencies](https://img.shields.io/badge/d%C3%A9pendances-aucune-2ea44f?style=for-the-badge)
+![Compilers](https://img.shields.io/badge/Compilation-F59E0B?style=for-the-badge)
+
+</div>
+
+```mermaid
+flowchart LR
+    A[input.txt] --> B[Lexer<br/>tokens]
+    B --> C[Parser<br/>AST]
+    C --> D[Visitors<br/>pretty printer]
+    C --> E[Solver<br/>coefficients]
+    D --> F[Programme<br/>reformaté]
+    E --> G[Solution]
+```
 
 Ce projet est un mini-compilateur pédagogique conçu pour illustrer les étapes classiques d’un compilateur appliqué à la résolution de problèmes de programmation linéaire (LP). Le compilateur prend en charge un problème LP comportant trois variables inconnues (`x1`, `x2`, `x3`) et intègre toutes les phases principales du processus de compilation ::
 
@@ -15,10 +37,9 @@ Ce projet est un mini-compilateur pédagogique conçu pour illustrer les étapes
 ## Table des Matières
 
 - [Fonctionnalités](#fonctionnalités)
-- [Structure du Projet](#structure-du-projet)
 - [Description des Modules](#description-des-modules)
   - [`__init__.py`](#__initpy)
-  - [`ast.py`](#astpy)
+  - [`astt.py`](#asttpy)
   - [`lexer.py`](#lexerpy)
   - [`parser.py`](#parserpy)
   - [`visitors.py`](#visitorspy)
@@ -61,7 +82,7 @@ Ce projet est un mini-compilateur pédagogique conçu pour illustrer les étapes
 ### `__init__.py`
 Ce fichier indique à Python que `proj_1` est un package. Il peut contenir des informations sur la version du projet et facilite les importations relatives dans l’ensemble du code.
 
-### `ast.py`
+### `astt.py`
 Dans ce module, nous définissons les classes qui représentent l’arbre de syntaxe abstraite du problème LP. On y trouve la classe `LPProblem` (qui regroupe l’objectif et les contraintes), `Objective` (pour l’objectif, avec sa direction et son expression), `Constraint` (pour modéliser les contraintes via des opérateurs relationnels), ainsi que les classes `BinOp`, `Num` et `Var` pour représenter les opérations, les nombres et les variables dans les expressions.
 
 ### `lexer.py`
@@ -85,9 +106,9 @@ Le point d’entrée du programme. Ce script lit un fichier d’entrée (par exe
 ### `input.txt`
 Ce fichier contient un exemple de problème LP rédigé dans la syntaxe attendue. Par exemple :
 
-Exemple LP
-
+```text
 max: x1 + 2x2 - x3 + 10; x1 >= 0; x2 >= 0; x3 >= 0; x1 + x2 + x3 >= 20; x2 - 3x3 <= 5;
+```
 
 
 
@@ -107,13 +128,17 @@ Il sert à tester et démontrer l’ensemble du processus, de l’analyse lexica
 ### Exécution
 Placez-vous dans le répertoire parent de `proj_1` et lancez la commande suivante :
 
- python3 -m proj_1.main proj_1/input.txt
+```bash
+python3 -m proj_1.main proj_1/input.txt
+```
 
-# LP Compiler – Mini Compilateur de Programmation Linéaire
+Sortie (extrait) :
 
-Ce projet est un mini-compilateur pédagogique conçu pour illustrer les étapes classiques d’un compilateur appliqué à la résolution de problèmes de programmation linéaire (LP). Le compilateur prend en charge un problème LP comportant trois variables inconnues (`x1`, `x2`, `x3`) et intègre toutes les phases principales du processus de compilation.
-
----
+```text
+  ((x1 + x2) + x3) >= 20.0;
+  (x2 - (3.0 * x3)) <= 5.0;
+[Solveur] (Fictif) 3 var => direction=max, obj=(a1=1.0, a2=2.0, a3=-1.0, c=10.0)
+```
 
 ## Améliorations Futures
 
